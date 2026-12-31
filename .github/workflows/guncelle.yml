@@ -1,0 +1,25 @@
+name: Kanal listesini yenile
+on:
+  schedule:
+    - cron: '17 3,15 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/guncelle.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 guncelle.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- kanallar.m3u && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Kanal adresleri yenilendi" -- kanallar.m3u
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
