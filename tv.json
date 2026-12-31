@@ -2,6 +2,79 @@
  "headline": "Beg Canlı",
  "menu": [
   {
+   "label": "TV testi",
+   "data": {
+    "type": "list",
+    "headline": "TV testi",
+    "template": {
+     "type": "button",
+     "layout": "0,0,3,1"
+    },
+    "items": [
+     {
+      "label": "TRT 1 · 1 HLS",
+      "playerLabel": "TRT 1 · 1 HLS",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trt1.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT 1 · 2 Video.js",
+      "playerLabel": "TRT 1 · 2 Video.js",
+      "action": "video:plugin:http://msx.benzac.de/plugins/videojs.html?url=https%3A%2F%2Ftv-trt1.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT 1 · 3 Shaka",
+      "playerLabel": "TRT 1 · 3 Shaka",
+      "action": "video:plugin:http://msx.benzac.de/plugins/shaka.html?url=https%3A%2F%2Ftv-trt1.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT 1 · 4 Normal",
+      "playerLabel": "TRT 1 · 4 Normal",
+      "action": "video:https://tv-trt1.medya.trt.com.tr/master.m3u8"
+     },
+     {
+      "label": "ATV · 1 HLS",
+      "playerLabel": "ATV · 1 HLS",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fatv%2Fatv_1080p.m3u8"
+     },
+     {
+      "label": "ATV · 2 Video.js",
+      "playerLabel": "ATV · 2 Video.js",
+      "action": "video:plugin:http://msx.benzac.de/plugins/videojs.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fatv%2Fatv_1080p.m3u8"
+     },
+     {
+      "label": "ATV · 3 Shaka",
+      "playerLabel": "ATV · 3 Shaka",
+      "action": "video:plugin:http://msx.benzac.de/plugins/shaka.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fatv%2Fatv_1080p.m3u8"
+     },
+     {
+      "label": "ATV · 4 Normal",
+      "playerLabel": "ATV · 4 Normal",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"
+     },
+     {
+      "label": "Kanal D · 1 HLS",
+      "playerLabel": "Kanal D · 1 HLS",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fdemiroren.daioncdn.net%2Fkanald%2Fkanald.m3u8%3Fapp%3Dkanald_web%26ce%3D3"
+     },
+     {
+      "label": "Kanal D · 2 Video.js",
+      "playerLabel": "Kanal D · 2 Video.js",
+      "action": "video:plugin:http://msx.benzac.de/plugins/videojs.html?url=https%3A%2F%2Fdemiroren.daioncdn.net%2Fkanald%2Fkanald.m3u8%3Fapp%3Dkanald_web%26ce%3D3"
+     },
+     {
+      "label": "Kanal D · 3 Shaka",
+      "playerLabel": "Kanal D · 3 Shaka",
+      "action": "video:plugin:http://msx.benzac.de/plugins/shaka.html?url=https%3A%2F%2Fdemiroren.daioncdn.net%2Fkanald%2Fkanald.m3u8%3Fapp%3Dkanald_web%26ce%3D3"
+     },
+     {
+      "label": "Kanal D · 4 Normal",
+      "playerLabel": "Kanal D · 4 Normal",
+      "action": "video:https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3"
+     }
+    ]
+   }
+  },
+  {
    "label": "Futbol",
    "data": {
     "type": "list",
