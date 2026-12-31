@@ -17,9 +17,10 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet -- kanallar.m3u && exit 0
+          git add kanallar.m3u tv.json
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Kanal adresleri yenilendi" -- kanallar.m3u
+          git commit -m "Kanal adresleri yenilendi"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
