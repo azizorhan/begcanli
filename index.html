@@ -36,13 +36,15 @@ header{display:flex;gap:8px;align-items:center;padding:12px 16px 8px}
 .page{max-width:520px;margin:auto;padding:20px 20px 40px}
 .form{display:grid;gap:12px;margin-top:16px}.code{font-size:26px;font-weight:700;color:var(--txt);user-select:all;-webkit-user-select:all}
 .stack{display:grid;gap:10px;margin-top:12px}
-#player{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;z-index:5;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#player video{flex:1;min-height:0;width:100%;background:#000}
-#bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--bg)}
+#player{position:fixed;inset:0;background:#000;z-index:5;touch-action:manipulation}
+#player video{position:absolute;inset:0;width:100%;height:100%;background:#000;pointer-events:none}
+#bar{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(16,24,28,.88);padding:10px calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));transition:opacity .2s}
+#bar.off{opacity:0;visibility:hidden}
 #pname{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pmsg{position:absolute;inset:auto 24px 45%;text-align:center;color:var(--txt);pointer-events:none}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));margin:auto;max-width:440px;background:var(--txt);color:var(--bg);border-radius:12px;padding:12px 16px;text-align:center;z-index:9}
-@media(max-width:480px){#bar button{padding:0 11px}}
+@media(max-width:560px){#bar button{padding:0 10px;flex:1}#pname{flex:1 0 100%}}
+@media(prefers-reduced-motion:reduce){#bar{transition:none}}
 </style>
 </head>
 <body>
@@ -55,9 +57,9 @@ header{display:flex;gap:8px;align-items:center;padding:12px 16px 8px}
 </main>
 <main id="info" class="page" hidden></main>
 <section id="player" aria-label="Oynatıcı" hidden>
-  <video id="v" controls playsinline autoplay x-webkit-airplay="allow"></video>
+  <video id="v" playsinline autoplay x-webkit-airplay="allow"></video>
   <p id="pmsg" role="status"></p>
-  <div id="bar"><span id="pname"></span><button id="pPrev">Önceki</button><button id="pNext">Sonraki</button><button id="pClose">Kapat</button></div>
+  <div id="bar"><span id="pname"></span><button id="pPrev">Önceki</button><button id="pNext">Sonraki</button><button id="pAir" hidden>AirPlay</button><button id="pFull">Tam ekran</button><button id="pClose">Kapat</button></div>
 </section>
 <div id="toast" role="status" hidden></div>
 <script src="hls.min.js"></script>
@@ -169,28 +171,48 @@ function draw(){
 }
 
 /* --- oynatıcı --- */
-const v=$('v');let at=0,src=0,hls=null,late=0;
+const v=$('v');let at=0,src=0,hls=null,late=0,idle=0;
+/* Menü 5 saniye sonra gizlenir; ekrana dokununca geri gelir. */
+const hideBar=()=>{clearTimeout(idle);if($('bar').contains(document.activeElement))document.activeElement.blur();$('bar').classList.add('off')};
+const showBar=()=>{$('bar').classList.remove('off');clearTimeout(idle);idle=setTimeout(hideBar,5000)};
+const go=()=>v.play().catch(e=>{if(e.name==='NotAllowedError'){clearTimeout(late);$('pmsg').textContent='Başlatmak için ekrana dokun.'}});
+$('player').addEventListener('click',e=>{
+  if($('bar').contains(e.target))return showBar();
+  if(v.paused&&(hls||v.getAttribute('src'))){$('pmsg').textContent='';go();return showBar()}
+  $('bar').classList.contains('off')?showBar():hideBar();
+});
+$('player').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')showBar()});
+$('pFull').onclick=()=>{
+  const p=$('player');
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(p.requestFullscreen)p.requestFullscreen().catch(()=>v.webkitEnterFullscreen?.());
+  else try{v.webkitEnterFullscreen()}catch(e){toast('Görüntü gelince tekrar dene')}
+};
+if(window.WebKitPlaybackTargetAvailabilityEvent){
+  v.addEventListener('webkitplaybacktargetavailabilitychanged',e=>{$('pAir').hidden=e.availability!=='available'});
+  $('pAir').onclick=()=>v.webkitShowPlaybackTargetPicker();
+}
 function stop(){clearTimeout(late);if(hls){hls.destroy();hls=null}v.removeAttribute('src');v.load()}
 function play(i){at=(i+shown.length)%shown.length;src=0;$('player').hidden=false;document.body.style.overflow='hidden';load()}
 function load(){
-  const c=shown[at],url=c.u[src];stop();
+  const c=shown[at],url=c.u[src];stop();showBar();
   $('pname').textContent=c.n;$('pmsg').textContent='Yükleniyor…';late=setTimeout(fail,20000);
-  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;v.play().catch(()=>{})}
+  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;go()}
   else if(window.Hls&&Hls.isSupported()){
     hls=new Hls();hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)fail()});
-    hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));hls.loadSource(url);hls.attachMedia(v);
+    hls.on(Hls.Events.MANIFEST_PARSED,go);hls.loadSource(url);hls.attachMedia(v);
   }else fail();
 }
 function fail(){
   if($('player').hidden)return;
   if(src+1<shown[at].u.length){src++;return load()}
-  stop();$('pmsg').textContent=shown[at].n+' şu anda açılmıyor. Yayın kapalı olabilir veya tarayıcıya izin vermiyor olabilir.';
+  stop();showBar();$('pmsg').textContent=shown[at].n+' şu anda açılmıyor. Yayın kapalı olabilir veya tarayıcıya izin vermiyor olabilir.';
 }
-v.addEventListener('loadeddata',()=>{clearTimeout(late);$('pmsg').textContent=''});
+v.addEventListener('loadeddata',()=>clearTimeout(late));v.addEventListener('playing',()=>{clearTimeout(late);$('pmsg').textContent=''});
 v.addEventListener('error',()=>{if(v.getAttribute('src')&&!hls)fail()});
-const close=()=>{stop();$('player').hidden=true;document.body.style.overflow=''};
+const close=()=>{stop();clearTimeout(idle);if(document.fullscreenElement)document.exitFullscreen();$('player').hidden=true;document.body.style.overflow=''};
 $('pPrev').onclick=()=>play(at-1);$('pNext').onclick=()=>play(at+1);$('pClose').onclick=close;
-addEventListener('keydown',e=>{if($('player').hidden)return;if(e.key==='Escape')close();if(e.key==='PageUp'||e.key==='ChannelUp')play(at+1);if(e.key==='PageDown'||e.key==='ChannelDown')play(at-1)});
+addEventListener('keydown',e=>{if($('player').hidden)return;if(e.key==='Escape')close();else showBar();if(e.key==='PageUp'||e.key==='ChannelUp')play(at+1);if(e.key==='PageDown'||e.key==='ChannelDown')play(at-1)});
 
 /* --- platformlar ve maç rehberi --- */
 const link=(t,u)=>el('a',{className:'btn',textContent:t,href:u,target:'_blank',rel:'noopener'});
