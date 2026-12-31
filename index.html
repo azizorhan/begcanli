@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#10181C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Beg Canlı">
+<title>Beg Canlı</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" href="ikon-180.png">
+<style>
+:root{color-scheme:dark;--bg:#10181c;--card:#1c282e;--line:#2c3d45;--txt:#eef3f2;--dim:#9fb0b3;--hi:#f2b84b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,.btn{font:inherit;color:inherit;border:2px solid transparent;border-radius:12px;background:var(--card);min-height:48px;padding:0 16px}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+input{width:100%}input::placeholder{color:var(--dim)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.main{background:var(--hi);color:var(--bg);font-weight:700}
+h1{font-size:22px;margin:0;flex:1}h2{font-size:20px;margin:28px 0 4px}h3{font-size:17px;margin:14px 0 0}p{margin:4px 0;color:var(--dim)}
+header{display:flex;gap:8px;align-items:center;padding:12px 16px 8px}
+.search{padding:0 16px 10px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:3px 16px 12px;scrollbar-width:none}
+#chips button{flex:none}#chips button[aria-pressed=true]{color:var(--hi);border-color:var(--hi);font-weight:700}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;padding:3px 16px 32px}
+.ch{display:flex;background:var(--card);border-radius:12px;min-height:72px}
+.ch button{background:none}.ch .go{flex:1;justify-content:flex-start;text-align:left;padding:8px 0 8px 14px;min-width:0;overflow-wrap:anywhere}
+.ch .fav{width:48px;padding:0;font-size:22px;color:var(--dim)}.ch .fav[aria-pressed=true]{color:var(--hi)}
+#empty{text-align:center;padding:40px 24px}
+.page{max-width:520px;margin:auto;padding:20px 20px 40px}
+.form{display:grid;gap:12px;margin-top:16px}.code{font-size:26px;font-weight:700;color:var(--txt);user-select:all;-webkit-user-select:all}
+.stack{display:grid;gap:10px;margin-top:12px}
+#player{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;z-index:5;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#player video{flex:1;min-height:0;width:100%;background:#000}
+#bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--bg)}
+#pname{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pmsg{position:absolute;inset:auto 24px 45%;text-align:center;color:var(--txt);pointer-events:none}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));margin:auto;max-width:440px;background:var(--txt);color:var(--bg);border-radius:12px;padding:12px 16px;text-align:center;z-index:9}
+@media(max-width:480px){#bar button{padding:0 11px}}
+</style>
+</head>
+<body>
+<main id="auth" class="page" hidden></main>
+<main id="app" hidden>
+  <header><h1>Beg Canlı</h1><button id="bPlat">Platformlar</button><button id="bOut">Çıkış</button></header>
+  <div class="search"><input id="q" type="search" placeholder="Kanal ara" aria-label="Kanal ara" autocomplete="off"></div>
+  <nav id="chips" aria-label="Kategoriler"></nav>
+  <div id="grid"></div><p id="empty" hidden></p>
+</main>
+<main id="info" class="page" hidden></main>
+<section id="player" aria-label="Oynatıcı" hidden>
+  <video id="v" controls playsinline autoplay x-webkit-airplay="allow"></video>
+  <p id="pmsg" role="status"></p>
+  <div id="bar"><span id="pname"></span><button id="pPrev">Önceki</button><button id="pNext">Sonraki</button><button id="pClose">Kapat</button></div>
+</section>
+<div id="toast" role="status" hidden></div>
+<script src="hls.min.js"></script>
+<script src="fb.js"></script>
+<script>
+'use strict';
+const FOOT='⚽ Futbol', FAV='★ Favoriler', ALL='Tümü';
+const FOOTBALL=['TRT 1','TRT Spor (TR)','TRT Spor Yildiz (TR)','A Spor','ATV','TRT Avaz','TRT Kurdî'];
+const $=i=>document.getElementById(i);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const db={get(k,d){try{const v=localStorage.getItem('beg.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('beg.'+k,JSON.stringify(v));return true}catch(e){return false}}};
+let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)};
+const show=id=>{for(const x of ['auth','app','info'])$(x).hidden=x!==id;scrollTo(0,0)};
+
+/* --- hesap ve onay --- */
+const page=(root,...k)=>{root.replaceChildren(...k)};
+const field=(ph,type='text',ac='off')=>el('input',{placeholder:ph,ariaLabel:ph,type,autocomplete:ac,autocapitalize:'off',spellcheck:false});
+const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,className:c,onclick:f});
+let acc=db.get('acc2',null),state='',until=0,checked=0,poll=0,joining=true;
+const allowed=()=>state==='onayli'&&(!until||Date.now()<until);
+function out(){acc=null;state='';clearTimeout(poll);try{localStorage.removeItem('beg.acc2')}catch(e){}}
+async function check(){
+  const a=acc;
+  try{const u=await FB.mine(a,a.name);if(acc!==a)return;
+    state=u.status;until=u.until;checked=Date.now();if(u.name)a.name=u.name;
+    db.set('acc2',{name:a.name,uid:a.uid,refresh:a.refresh});
+  }catch(e){if(e.dead)out();throw e}
+}
+async function start(){
+  if(!window.isSecureContext||!crypto.subtle){page($('auth'),el('h1',{textContent:'Beg Canlı'}),el('p',{textContent:'Bu uygulama https adresinden açılmalı.'}));return show('auth')}
+  if(!acc)return form();
+  if(!state)status();
+  await look(true);
+}
+async function look(quiet){
+  clearTimeout(poll);const old=state+until;
+  try{await check()}catch(e){if(!quiet||!acc)toast(FB.message(e))}
+  if(!acc)return form();
+  if(allowed())return openApp();
+  if(old===state+until&&!quiet)toast('Henüz değişiklik yok');
+  status();clearTimeout(poll);poll=setTimeout(()=>{if(!document.hidden)look(true)},15000);
+}
+function form(){
+  const n=field('Kullanıcı adı','text','username'),p=field(joining?'Şifre (en az 6 karakter)':'Şifre','password',joining?'new-password':'current-password'),p2=field('Şifre tekrar','password','new-password');
+  const f=el('form',{className:'form'},n,p,...(joining?[p2]:[]),el('button',{type:'submit',className:'main',textContent:joining?'Kayıt ol':'Giriş yap'}));
+  let busy=false;
+  f.onsubmit=async e=>{e.preventDefault();if(busy)return;
+    const name=n.value.trim();
+    if(name.length<2||name.length>30)return toast('Kullanıcı adı 2 ile 30 karakter arasında olmalı');
+    if(p.value.length<6)return toast('Şifre en az 6 karakter olmalı');
+    if(joining&&p.value!==p2.value)return toast('Şifreler aynı değil');
+    busy=true;toast('Bağlanıyor…');
+    try{const s=await FB.sign(joining,await FB.mail(name),p.value);acc={...s,name};db.set('acc2',{name,uid:s.uid,refresh:s.refresh});state='';await look(true)}
+    catch(x){toast(FB.message(x))}finally{busy=false}};
+  page($('auth'),el('h1',{textContent:'Beg Canlı Kanallar'}),
+    el('p',{textContent:joining?'Kendine bir kullanıcı adı ve şifre belirle. Yönetici onaylayınca uygulama açılır.':'Hesabınla giriş yap.'}),f,
+    el('div',{className:'stack'},btn(joining?'Hesabım var, giriş yap':'Yeni hesap oluştur',()=>{joining=!joining;form()})));
+  show('auth');
+}
+function status(){
+  const T={bekliyor:['Onay bekleniyor',', isteğin yöneticiye iletildi. Onaylanınca bu ekran kendiliğinden açılır.'],kapali:['Erişimin kapalı',', yönetici erişimini kapattı veya isteğini reddetti.'],onayli:['Süren doldu',', yöneticiden süreni uzatmasını iste.']}[state];
+  page($('auth'),el('h1',{textContent:'Beg Canlı Kanallar'}),el('h2',{textContent:T?T[0]:'Kontrol ediliyor…'}),
+    el('p',{textContent:T?'Merhaba '+acc.name+T[1]:'Bu ekranda kalırsa internet bağlantını kontrol et.'}),
+    el('div',{className:'stack'},btn('Şimdi kontrol et',()=>look(false),'main'),btn('Hesaptan çık',()=>{out();joining=false;form()})));
+  show('auth');
+}
+/* Yönetici erişimi kapattıysa en geç 15 dakikada fark edilir. */
+async function recheck(){
+  if(document.hidden||!acc)return;
+  if(!allowed())return state&&look(true);
+  if(Date.now()-checked<9e5)return;
+  try{await check()}catch(e){}
+  if(!allowed()){close();acc?status():form()}
+}
+document.addEventListener('visibilitychange',recheck);setInterval(recheck,6e4);
+
+/* --- kanallar --- */
+let chans=null,group=ALL,shown=[],favs=new Set(db.get('fav',[]));
+function parse(t){
+  const m=new Map();let i=null;
+  for(let l of t.split(/\r?\n/)){l=l.trim();
+    if(l.startsWith('#EXTINF'))i={g:(/group-title="([^"]*)"/.exec(l)||[])[1]||'Diğer',n:l.replace(/"[^"]*"/g,'').split(',').slice(1).join(',').trim()||'Adsız kanal'};
+    else if(i&&/^https:\/\//.test(l)){const k=i.g+'|'+i.n;if(!m.has(k))m.set(k,{...i,k,u:[]});m.get(k).u.push(l);i=null}}
+  return[...m.values()];
+}
+const fold=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu,'').replace(/ı/g,'i').replace(/\s/g,'');
+async function openApp(){
+  show('app');
+  if(!chans)try{const r=await fetch('kanallar.m3u',{cache:'no-cache'});if(!r.ok)throw Error(r.status);chans=parse(await r.text())}
+    catch(e){$('empty').hidden=false;$('empty').textContent='Kanal listesi yüklenemedi. İnternetini kontrol edip sayfayı yenile.';return}
+  const cs=[ALL,FAV,FOOT,...new Set(chans.map(c=>c.g))];
+  page($('chips'));
+  for(const g of cs){const b=btn(g,()=>{group=g;draw()});b.dataset.g=g;$('chips').append(b);
+    if(g===FOOT)$('chips').append(btn('Maç rehberi',guide))}
+  draw();
+}
+function draw(){
+  for(const b of $('chips').children)if(b.dataset.g)b.setAttribute('aria-pressed',b.dataset.g===group);
+  const q=fold($('q').value);
+  shown=chans.filter(c=>(group===ALL||(group===FAV?favs.has(c.k):group===FOOT?FOOTBALL.includes(c.n):c.g===group))&&fold(c.n).includes(q));
+  page($('grid'),...shown.map((c,i)=>{
+    const f=btn(favs.has(c.k)?'★':'☆',()=>{favs.has(c.k)?favs.delete(c.k):favs.add(c.k);db.set('fav',[...favs]);
+      if(group===FAV)return draw();f.textContent=favs.has(c.k)?'★':'☆';f.setAttribute('aria-pressed',favs.has(c.k))},'fav');
+    f.ariaLabel=c.n+' favori';f.setAttribute('aria-pressed',favs.has(c.k));
+    return el('div',{className:'ch'},btn(c.n,()=>play(i),'go'),f)}));
+  $('empty').hidden=shown.length>0;
+  $('empty').textContent=group===FAV&&!q?'Favorin yok. Eklemek için kanalın yanındaki yıldıza dokun.':'Kanal bulunamadı.';
+}
+
+/* --- oynatıcı --- */
+const v=$('v');let at=0,src=0,hls=null,late=0;
+function stop(){clearTimeout(late);if(hls){hls.destroy();hls=null}v.removeAttribute('src');v.load()}
+function play(i){at=(i+shown.length)%shown.length;src=0;$('player').hidden=false;document.body.style.overflow='hidden';load()}
+function load(){
+  const c=shown[at],url=c.u[src];stop();
+  $('pname').textContent=c.n;$('pmsg').textContent='Yükleniyor…';late=setTimeout(fail,20000);
+  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;v.play().catch(()=>{})}
+  else if(window.Hls&&Hls.isSupported()){
+    hls=new Hls();hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)fail()});
+    hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));hls.loadSource(url);hls.attachMedia(v);
+  }else fail();
+}
+function fail(){
+  if($('player').hidden)return;
+  if(src+1<shown[at].u.length){src++;return load()}
+  stop();$('pmsg').textContent=shown[at].n+' şu anda açılmıyor. Yayın kapalı olabilir veya tarayıcıya izin vermiyor olabilir.';
+}
+v.addEventListener('loadeddata',()=>{clearTimeout(late);$('pmsg').textContent=''});
+v.addEventListener('error',()=>{if(v.getAttribute('src')&&!hls)fail()});
+const close=()=>{stop();$('player').hidden=true;document.body.style.overflow=''};
+$('pPrev').onclick=()=>play(at-1);$('pNext').onclick=()=>play(at+1);$('pClose').onclick=close;
+addEventListener('keydown',e=>{if($('player').hidden)return;if(e.key==='Escape')close();if(e.key==='PageUp'||e.key==='ChannelUp')play(at+1);if(e.key==='PageDown'||e.key==='ChannelDown')play(at-1)});
+
+/* --- platformlar ve maç rehberi --- */
+const link=(t,u)=>el('a',{className:'btn',textContent:t,href:u,target:'_blank',rel:'noopener'});
+const back=()=>btn('Kanallara dön',()=>show('app'));
+const BEIN='beIN Sports · beIN CONNECT veya TOD aboneliği',SS='S Sport · S Sport Plus aboneliği';
+function platforms(){
+  page($('info'),el('h1',{textContent:'Platformlar'}),el('h2',{textContent:'Abonelikli platformlar'}),el('p',{textContent:'Resmi site veya uygulama açılır, kendi hesabınla girersin.'}),
+   el('div',{className:'stack'},link('Netflix','https://www.netflix.com'),link('Exxen','https://www.exxen.com'),link('beIN CONNECT','https://www.beinconnect.com.tr'),link('TOD','https://www.todtv.com.tr'),link('GAİN','https://www.gain.tv'),link('tabii','https://www.tabii.com')),
+   el('h2',{textContent:'Ücretsiz içerik'}),el('p',{textContent:'Kanalların kendi siteleri açılır.'}),
+   el('div',{className:'stack'},link('TRT 1','https://www.trt1.com.tr'),link('ATV','https://www.atv.com.tr'),link('Kanal D','https://www.kanald.com.tr'),link('Show TV','https://www.showtv.com.tr'),link('Star TV','https://www.startv.com.tr'),link('TRT Spor','https://www.trtspor.com.tr'),back()));
+  show('info');
+}
+function guide(){
+  const row=([a,b])=>[el('h3',{textContent:a}),el('p',{textContent:b})];
+  page($('info'),el('h1',{textContent:'Maç rehberi 2026-27'}),el('h2',{textContent:'Şifresiz izlenebilenler'}),
+   ...[['TFF 1. Lig','Seçili maçlar TRT Spor’da. Bazı maçlar TRT Avaz ve TRT Kurdî’de olabilir.'],['Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi','Türk takımlarının maçları ağırlıklı olarak TRT 1 ve TRT Spor’da.'],['Türkiye Kupası','ATV ve A Spor’da.']].flatMap(row),
+   el('div',{className:'stack'},btn('Futbol kanallarını aç',()=>{group=FOOT;$('q').value='';show('app');draw()},'main')),
+   el('h2',{textContent:'Abonelik gerektirenler'}),
+   ...[['Süper Lig',BEIN],['Premier Lig (İngiltere)',BEIN],['Ligue 1 (Fransa)',BEIN],['LaLiga (İspanya)',SS],['Serie A (İtalya)',SS],['Bundesliga (Almanya)',SS]].flatMap(row),
+   el('p',{textContent:'Yayıncılar değişebilir. Maç günü kanalın yayın akışına bak.'}),el('div',{className:'stack'},back()));
+  show('info');
+}
+$('bPlat').onclick=platforms;$('q').oninput=draw;
+$('bOut').onclick=()=>{out();joining=false;form()};
+start();
+</script>
+</body>
+</html>

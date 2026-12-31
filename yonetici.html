@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10181C">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Beg Yönetici">
+<title>Beg Canlı Yönetici</title>
+<link rel="manifest" href="yonetici.json"><link rel="apple-touch-icon" href="ikon-yonetici.png"><link rel="icon" href="ikon-yonetici.png">
+<style>
+:root{color-scheme:dark;--bg:#10181c;--card:#1c282e;--line:#2c3d45;--txt:#eef3f2;--dim:#9fb0b3;--hi:#f2b84b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,.btn{font:inherit;color:inherit;border:2px solid transparent;border-radius:12px;background:var(--card);min-height:48px;padding:0 16px}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+input{width:100%}input::placeholder{color:var(--dim)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.main{background:var(--hi);color:var(--bg);font-weight:700}
+h1{font-size:22px;margin:0;flex:1}h2{font-size:20px;margin:28px 0 4px}h3{font-size:17px;margin:14px 0 0}p{margin:4px 0;color:var(--dim)}
+header{display:flex;gap:8px;align-items:center;padding:12px 16px 8px}
+.search{padding:0 16px 10px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:3px 16px 12px;scrollbar-width:none}
+#chips button{flex:none}#chips button[aria-pressed=true]{color:var(--hi);border-color:var(--hi);font-weight:700}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;padding:3px 16px 32px}
+.ch{display:flex;background:var(--card);border-radius:12px;min-height:72px}
+.ch button{background:none}.ch .go{flex:1;justify-content:flex-start;text-align:left;padding:8px 0 8px 14px;min-width:0;overflow-wrap:anywhere}
+.ch .fav{width:48px;padding:0;font-size:22px;color:var(--dim)}.ch .fav[aria-pressed=true]{color:var(--hi)}
+#empty{text-align:center;padding:40px 24px}
+.page{max-width:520px;margin:auto;padding:20px 20px 40px}
+.form{display:grid;gap:12px;margin-top:16px}.code{font-size:26px;font-weight:700;color:var(--txt);user-select:all;-webkit-user-select:all}
+.stack{display:grid;gap:10px;margin-top:12px}
+#player{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;z-index:5;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#player video{flex:1;min-height:0;width:100%;background:#000}
+#bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--bg)}
+#pname{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pmsg{position:absolute;inset:auto 24px 45%;text-align:center;color:var(--txt);pointer-events:none}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));margin:auto;max-width:440px;background:var(--txt);color:var(--bg);border-radius:12px;padding:12px 16px;text-align:center;z-index:9}
+@media(max-width:480px){#bar button{padding:0 11px}}
+</style>
+<style>.u{background:var(--card);border-radius:12px;padding:14px;margin-top:10px}.u b{font-size:18px;overflow-wrap:anywhere}.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.acts button{background:var(--line);padding:0 6px}.acts .main{background:var(--hi)}.acts .no{grid-column:1/-1;background:none;border-color:var(--line)}</style>
+</head>
+<body>
+<main class="page" id="root"></main>
+<div id="toast" role="status" hidden></div>
+<script src="fb.js"></script>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)};
+const btn=(t,f,c='')=>el('button',{type:'button',textContent:t,className:c,onclick:f});
+let s=null,users=null,busy=false;
+try{s=JSON.parse(localStorage.getItem('beg.yonetici'))}catch(e){}
+const save=()=>{try{localStorage.setItem('beg.yonetici',JSON.stringify({refresh:s.refresh}))}catch(e){}};
+const out=()=>{s=null;users=null;try{localStorage.removeItem('beg.yonetici')}catch(e){}login()};
+const day=t=>new Date(t).toLocaleDateString('tr-TR');
+async function load(quiet){
+  if(busy||!s)return;busy=true;const a=s;
+  try{const l=await FB.list(a);if(s===a){users=l;save();draw()}}
+  catch(e){if(e.dead)out();if(!quiet||!users)toast(FB.message(e))}finally{busy=false}
+}
+async function decide(u,status,days){
+  if(busy)return toast('Önceki işlem sürüyor, tekrar dene');busy=true;
+  try{await FB.decide(s,u.uid,status,days?Date.now()+days*864e5:0);toast(u.name+(status==='onayli'?' onaylandı':' için erişim kapatıldı'))}
+  catch(e){toast(FB.message(e))}finally{busy=false}
+  load(true);
+}
+function login(){
+  const m=el('input',{id:'m',type:'email',placeholder:'E-posta',ariaLabel:'E-posta',autocomplete:'username'}),p=el('input',{type:'password',placeholder:'Şifre',ariaLabel:'Şifre',autocomplete:'current-password'});
+  const f=el('form',{className:'form'},m,p,el('button',{type:'submit',className:'main',textContent:'Giriş yap'}));
+  f.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;toast('Bağlanıyor…');
+    try{const x=await FB.sign(false,m.value.trim(),p.value);users=await FB.list(x);s=x;save();draw()}catch(e){toast(FB.message(e))}finally{busy=false}};
+  $('root').replaceChildren(el('h1',{textContent:'Beg Canlı Yönetici'}),el('p',{textContent:'Firebase’de eklediğin e-posta ve şifreyle gir.'}),f);
+}
+function group(title,st,none){
+  const l=users.filter(u=>u.status===st);
+  if(!l.length&&!none)return[];
+  return[el('h2',{textContent:title+(l.length?' ('+l.length+')':'')}),...(l.length?[]:[el('p',{textContent:none})]),...l.map(u=>el('div',{className:'u'},el('b',{textContent:u.name}),
+    el('p',{textContent:st!=='onayli'?'Kayıt: '+day(u.created):!u.until?'Süresiz':Date.now()>=u.until?'Süresi doldu':day(u.until)+' tarihine kadar'}),
+    el('div',{className:'acts'},btn('30 gün',()=>decide(u,'onayli',30),st==='bekliyor'?'main':''),btn('1 yıl',()=>decide(u,'onayli',365)),btn('Süresiz',()=>decide(u,'onayli',0)),
+      ...(st==='kapali'?[]:[btn(st==='onayli'?'Erişimi iptal et':'Reddet',e=>{const b=e.target;if(b.dataset.a)return decide(u,'kapali',0);b.dataset.a=1;b.textContent='Emin misin? Tekrar bas'},'no')]))))];
+}
+let sig='';
+function draw(){
+  const n=JSON.stringify(users);if(n===sig&&$('liste'))return;sig=n;
+  $('root').replaceChildren(el('h1',{textContent:'Beg Canlı Yönetici'}),el('div',{id:'liste'},...group('Onay bekleyenler','bekliyor','Bekleyen istek yok.'),...group('Onaylılar','onayli','Henüz onaylı kullanıcı yok.'),...group('Erişimi kapalı','kapali')),
+    el('div',{className:'stack'},btn('Listeyi yenile',async()=>{await load(false);if(s)toast('Liste güncel')}),btn('Yönetici hesabından çık',out)));
+}
+if(s){$('root').replaceChildren(el('p',{textContent:'Yükleniyor…'}),btn('Yönetici hesabından çık',out));load()}else login();
+setInterval(()=>{if(!document.hidden)load(true)},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)});
+</script>
+</body>
+</html>
