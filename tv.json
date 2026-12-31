@@ -2,79 +2,6 @@
  "headline": "Beg Canlı",
  "menu": [
   {
-   "label": "TV testi",
-   "data": {
-    "type": "list",
-    "headline": "TV testi",
-    "template": {
-     "type": "button",
-     "layout": "0,0,3,1"
-    },
-    "items": [
-     {
-      "label": "TRT 1 · 1 HLS",
-      "playerLabel": "TRT 1 · 1 HLS",
-      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trt1.medya.trt.com.tr%2Fmaster.m3u8"
-     },
-     {
-      "label": "TRT 1 · 2 Video.js",
-      "playerLabel": "TRT 1 · 2 Video.js",
-      "action": "video:plugin:http://msx.benzac.de/plugins/videojs.html?url=https%3A%2F%2Ftv-trt1.medya.trt.com.tr%2Fmaster.m3u8"
-     },
-     {
-      "label": "TRT 1 · 3 Shaka",
-      "playerLabel": "TRT 1 · 3 Shaka",
-      "action": "video:plugin:http://msx.benzac.de/plugins/shaka.html?url=https%3A%2F%2Ftv-trt1.medya.trt.com.tr%2Fmaster.m3u8"
-     },
-     {
-      "label": "TRT 1 · 4 Normal",
-      "playerLabel": "TRT 1 · 4 Normal",
-      "action": "video:https://tv-trt1.medya.trt.com.tr/master.m3u8"
-     },
-     {
-      "label": "ATV · 1 HLS",
-      "playerLabel": "ATV · 1 HLS",
-      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fatv%2Fatv_1080p.m3u8"
-     },
-     {
-      "label": "ATV · 2 Video.js",
-      "playerLabel": "ATV · 2 Video.js",
-      "action": "video:plugin:http://msx.benzac.de/plugins/videojs.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fatv%2Fatv_1080p.m3u8"
-     },
-     {
-      "label": "ATV · 3 Shaka",
-      "playerLabel": "ATV · 3 Shaka",
-      "action": "video:plugin:http://msx.benzac.de/plugins/shaka.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fatv%2Fatv_1080p.m3u8"
-     },
-     {
-      "label": "ATV · 4 Normal",
-      "playerLabel": "ATV · 4 Normal",
-      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"
-     },
-     {
-      "label": "Kanal D · 1 HLS",
-      "playerLabel": "Kanal D · 1 HLS",
-      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fdemiroren.daioncdn.net%2Fkanald%2Fkanald.m3u8%3Fapp%3Dkanald_web%26ce%3D3"
-     },
-     {
-      "label": "Kanal D · 2 Video.js",
-      "playerLabel": "Kanal D · 2 Video.js",
-      "action": "video:plugin:http://msx.benzac.de/plugins/videojs.html?url=https%3A%2F%2Fdemiroren.daioncdn.net%2Fkanald%2Fkanald.m3u8%3Fapp%3Dkanald_web%26ce%3D3"
-     },
-     {
-      "label": "Kanal D · 3 Shaka",
-      "playerLabel": "Kanal D · 3 Shaka",
-      "action": "video:plugin:http://msx.benzac.de/plugins/shaka.html?url=https%3A%2F%2Fdemiroren.daioncdn.net%2Fkanald%2Fkanald.m3u8%3Fapp%3Dkanald_web%26ce%3D3"
-     },
-     {
-      "label": "Kanal D · 4 Normal",
-      "playerLabel": "Kanal D · 4 Normal",
-      "action": "video:https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3"
-     }
-    ]
-   }
-  },
-  {
    "label": "Futbol",
    "data": {
     "type": "list",
@@ -102,12 +29,12 @@
      {
       "label": "A Spor",
       "playerLabel": "A Spor",
-      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Faspor%2Faspor.m3u8"
      },
      {
       "label": "ATV",
       "playerLabel": "ATV",
-      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fatv%2Fatv_1080p.m3u8"
      },
      {
       "label": "TRT Avaz",
@@ -140,7 +67,7 @@
      {
       "label": "ATV",
       "playerLabel": "ATV",
-      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fatv%2Fatv_1080p.m3u8"
      },
      {
       "label": "Kanal D",
@@ -150,7 +77,7 @@
      {
       "label": "Show TV (TR)",
       "playerLabel": "Show TV (TR)",
-      "action": "video:https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frmtftbjlne.turknet.ercdn.net%2Fbpeytmnqyp%2Fshowtv%2Fshowtv_1080p.m3u8"
      },
      {
       "label": "Star TV",
@@ -160,7 +87,7 @@
      {
       "label": "NOW",
       "playerLabel": "NOW",
-      "action": "video:https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fuycyyuuzyh.turknet.ercdn.net%2Fnphindgytw%2Fnowtv%2Fnowtv_720p.m3u8"
      },
      {
       "label": "TV 8",
@@ -190,17 +117,17 @@
      {
       "label": "A2TV",
       "playerLabel": "A2TV",
-      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fa2tv%2Fa2tv.m3u8"
      },
      {
       "label": "Show Turk",
       "playerLabel": "Show Turk",
-      "action": "video:https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frmtftbjlne.turknet.ercdn.net%2Fbpeytmnqyp%2Fshowturk%2Fshowturk.m3u8"
      },
      {
       "label": "Bi Kanal",
       "playerLabel": "Bi Kanal",
-      "action": "video:https://bikanal-live.ercdn.net/bikanal/bikanal.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fbikanal-live.ercdn.net%2Fbikanal%2Fbikanal.m3u8"
      },
      {
       "label": "Cine 1",
@@ -258,12 +185,12 @@
      {
       "label": "A Haber",
       "playerLabel": "A Haber",
-      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fahaber%2Fahaber.m3u8"
      },
      {
       "label": "A Para",
       "playerLabel": "A Para",
-      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fapara%2Fapara.m3u8"
      },
      {
       "label": "BloombergHT",
@@ -273,7 +200,7 @@
      {
       "label": "CNBC-e",
       "playerLabel": "CNBC-e",
-      "action": "video:https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fhnpsechtsc.turknet.ercdn.net%2Fxpnvudnlsv%2Fcnbc-e%2Fcnbc-e.m3u8"
      },
      {
       "label": "DHA",
@@ -308,12 +235,12 @@
      {
       "label": "TBMM TV",
       "playerLabel": "TBMM TV",
-      "action": "video:https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fmeclistv-live.ercdn.net%2Fmeclistv%2Fmeclistv.m3u8"
      },
      {
       "label": "Tele 1",
       "playerLabel": "Tele 1",
-      "action": "video:https://tele1-live.ercdn.net/tele1/tele1.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftele1-live.ercdn.net%2Ftele1%2Ftele1.m3u8"
      },
      {
       "label": "TGRT Haber",
@@ -356,7 +283,7 @@
      {
       "label": "A Spor",
       "playerLabel": "A Spor",
-      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Faspor%2Faspor.m3u8"
      },
      {
       "label": "HTSpor TV",
@@ -487,12 +414,12 @@
      {
       "label": "Minika Cocuk",
       "playerLabel": "Minika Cocuk",
-      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fminikago_cocuk%2Fminikago_cocuk.m3u8"
      },
      {
       "label": "Minika Go",
       "playerLabel": "Minika Go",
-      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8"
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Frnttwmjcin.turknet.ercdn.net%2Flcpmvefbyo%2Fminikago%2Fminikago.m3u8"
      },
      {
       "label": "TRT Cocuk",
@@ -892,6 +819,689 @@
       "label": "Vav TV",
       "playerLabel": "Vav TV",
       "action": "video:https://playlist.fasttvcdn.com/pl/rfrk9821hdy9dayo8wfyha/kltr-sanat-tv/playlist.m3u8"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Açılmayanlar için yedek",
+   "data": {
+    "type": "list",
+    "headline": "Açılmayanlar için yedek",
+    "template": {
+     "type": "button",
+     "layout": "0,0,3,1"
+    },
+    "items": [
+     {
+      "label": "TRT 1",
+      "playerLabel": "TRT 1",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trt1.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "ATV",
+      "playerLabel": "ATV",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8"
+     },
+     {
+      "label": "Kanal D",
+      "playerLabel": "Kanal D",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fdemiroren.daioncdn.net%2Fkanald%2Fkanald.m3u8%3Fapp%3Dkanald_web%26ce%3D3"
+     },
+     {
+      "label": "Show TV (TR)",
+      "playerLabel": "Show TV (TR)",
+      "action": "video:https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv_1080p.m3u8"
+     },
+     {
+      "label": "Star TV",
+      "playerLabel": "Star TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fdogus.daioncdn.net%2Fstartv%2Fstartv_720p.m3u8%3Fapp%3Da20ac41e-bdc3-4aa1-934d-26b484480ac9%26ce%3D3%26sid%3D8l4w3lst4co5"
+     },
+     {
+      "label": "NOW",
+      "playerLabel": "NOW",
+      "action": "video:https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8"
+     },
+     {
+      "label": "TV 8",
+      "playerLabel": "TV 8",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv8.daioncdn.net%2Ftv8%2Ftv8.m3u8%3Fapp%3D7ddc255a-ef47-4e81-ab14-c0e5f2949788%26ce%3D3"
+     },
+     {
+      "label": "Kanal 7",
+      "playerLabel": "Kanal 7",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fkanal7-live.daioncdn.net%2Fkanal7%2Fkanal7.m3u8"
+     },
+     {
+      "label": "Beyaz TV",
+      "playerLabel": "Beyaz TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fbeyaztv-live.daioncdn.net%2Fbeyaztv%2Fbeyaztv.m3u8"
+     },
+     {
+      "label": "360",
+      "playerLabel": "360",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2F360tv-live.lg.mncdn.com%2Ftv360_turkmedya%2Flive.m3u8"
+     },
+     {
+      "label": "TV 4",
+      "playerLabel": "TV 4",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv4-live.lg.mncdn.com%2Ftv4_turkmedya%2Flive.m3u8"
+     },
+     {
+      "label": "A2TV",
+      "playerLabel": "A2TV",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8"
+     },
+     {
+      "label": "Show Turk",
+      "playerLabel": "Show Turk",
+      "action": "video:https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showturk/showturk.m3u8"
+     },
+     {
+      "label": "Bi Kanal",
+      "playerLabel": "Bi Kanal",
+      "action": "video:https://bikanal-live.ercdn.net/bikanal/bikanal.m3u8"
+     },
+     {
+      "label": "Cine 1",
+      "playerLabel": "Cine 1",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fcanliyayin.cine1.com.tr%2Fmemfs%2Fcbaef080-a742-4644-9e9e-2b9f6a5103c3.m3u8"
+     },
+     {
+      "label": "TRT 2 (TR)",
+      "playerLabel": "TRT 2 (TR)",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trt2.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT Arabi",
+      "playerLabel": "TRT Arabi",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtarabi.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT Avaz",
+      "playerLabel": "TRT Avaz",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtavaz.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT Genc (TR)",
+      "playerLabel": "TRT Genc (TR)",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtgenc.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT Kurdî",
+      "playerLabel": "TRT Kurdî",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtkurdi.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT Türk",
+      "playerLabel": "TRT Türk",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtturk.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "24 TV",
+      "playerLabel": "24 TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fkanal24-live.lg.mncdn.com%2Fkanal24_turkmedya%2Flive.m3u8"
+     },
+     {
+      "label": "A Haber",
+      "playerLabel": "A Haber",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8"
+     },
+     {
+      "label": "A Para",
+      "playerLabel": "A Para",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/apara/apara.m3u8"
+     },
+     {
+      "label": "BloombergHT",
+      "playerLabel": "BloombergHT",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fciner.daioncdn.net%2Fbloomberght%2Fbloomberght.m3u8%3Fapp%3Dweb"
+     },
+     {
+      "label": "CNBC-e",
+      "playerLabel": "CNBC-e",
+      "action": "video:https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8"
+     },
+     {
+      "label": "DHA",
+      "playerLabel": "DHA",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2F603c568fccdf5.streamlock.net%2Flive%2Fdhaweb1_C5efC%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Ekoturk",
+      "playerLabel": "Ekoturk",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fcdn.ekoturk.net%2Fhls%2Fmaster.m3u8"
+     },
+     {
+      "label": "Flash Haber TV",
+      "playerLabel": "Flash Haber TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fb01c02nl.mediatriple.net%2Fvideoonlylive%2Fmtyycglqauzjhlive%2Fbroadcast_67c053c48829f.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Halk TV",
+      "playerLabel": "Halk TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fhalktv-live.daioncdn.net%2Fhalktv%2Fhalktv.m3u8"
+     },
+     {
+      "label": "Ilke TV",
+      "playerLabel": "Ilke TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fstream.ilketv.com.tr%2Fhls%2Filkecanli.m3u8"
+     },
+     {
+      "label": "NTV",
+      "playerLabel": "NTV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fdogus.daioncdn.net%2Fntv%2Fntv.m3u8%3Fapp%3Dntv_web"
+     },
+     {
+      "label": "TBMM TV",
+      "playerLabel": "TBMM TV",
+      "action": "video:https://meclistv-live.ercdn.net/meclistv/meclistv.m3u8"
+     },
+     {
+      "label": "Tele 1",
+      "playerLabel": "Tele 1",
+      "action": "video:https://tele1-live.ercdn.net/tele1/tele1.m3u8"
+     },
+     {
+      "label": "TGRT Haber",
+      "playerLabel": "TGRT Haber",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fcanli.tgrthaber.com%2Ftgrt.m3u8"
+     },
+     {
+      "label": "TRT Haber",
+      "playerLabel": "TRT Haber",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trthaber.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT World",
+      "playerLabel": "TRT World",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtworld.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TürkHaber",
+      "playerLabel": "TürkHaber",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Fturkhaber%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "TV 264",
+      "playerLabel": "TV 264",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fb01c02nl.mediatriple.net%2Fvideoonlylive%2Fmtdxkkitgbrckilive%2Fbroadcast_5ee244263fd6d.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "A Spor",
+      "playerLabel": "A Spor",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
+     },
+     {
+      "label": "HTSpor TV",
+      "playerLabel": "HTSpor TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fciner.daioncdn.net%2Fht-spor%2Fht-spor.m3u8%3Fapp%3Dweb"
+     },
+     {
+      "label": "TJK TV",
+      "playerLabel": "TJK TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftjktv-live.tjk.org%2Ftjktv.m3u8"
+     },
+     {
+      "label": "TJK TV 2",
+      "playerLabel": "TJK TV 2",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftjktv-live.tjk.org%2Ftjktv2%2Ftjktv2.m3u8"
+     },
+     {
+      "label": "TRT Spor (TR)",
+      "playerLabel": "TRT Spor (TR)",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtspor1.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT Spor Yildiz (TR)",
+      "playerLabel": "TRT Spor Yildiz (TR)",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftrt.daioncdn.net%2Ftrtspor-yildiz%2Fmaster.m3u8%3Fapp%3Dweb%26platform%3Dtrtspor"
+     },
+     {
+      "label": "Afroturk TV",
+      "playerLabel": "Afroturk TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Fnaturaltv%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Dream Türk",
+      "playerLabel": "Dream Türk",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.duhnet.tv%2FS2%2FHLS_LIVE%2Fdreamturknp%2Fplaylist.m3u8"
+     },
+     {
+      "label": "KRAL Pop TV",
+      "playerLabel": "KRAL Pop TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fdogus.daioncdn.net%2Fkralpoptv%2Fkralpoptv.m3u8%3Fapp%3Dkralpoptv_web"
+     },
+     {
+      "label": "Number 1 Ask",
+      "playerLabel": "Number 1 Ask",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fb01c02nl.mediatriple.net%2Fvideoonlylive%2Fmtkgeuihrlfwlive%2Fu_stream_5c9e18f9cea15_1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Number 1 Damar",
+      "playerLabel": "Number 1 Damar",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fb01c02nl.mediatriple.net%2Fvideoonlylive%2Fmtkgeuihrlfwlive%2Fu_stream_5c9e198784bdc_1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Number 1 Dance",
+      "playerLabel": "Number 1 Dance",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fb01c02nl.mediatriple.net%2Fvideoonlylive%2Fmtkgeuihrlfwlive%2Fu_stream_5c9e2aa8acf44_1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Number 1 TV",
+      "playerLabel": "Number 1 TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fb01c02nl.mediatriple.net%2Fvideoonlylive%2Fmtkgeuihrlfwlive%2Fbroadcast_5c9e17cd59e8b.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Power Dance",
+      "playerLabel": "Power Dance",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flivetv.powerapp.com.tr%2Fdance%2Fdance.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Power Love",
+      "playerLabel": "Power Love",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flivetv.powerapp.com.tr%2Fplove%2Flove.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Power Turk",
+      "playerLabel": "Power Turk",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flivetv.powerapp.com.tr%2FpowerturkTV%2Fpowerturkhd.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Power Türk Akustik",
+      "playerLabel": "Power Türk Akustik",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flivetv.powerapp.com.tr%2Fpturkakustik%2Fakustik.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Power Türk Slow",
+      "playerLabel": "Power Türk Slow",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flivetv.powerapp.com.tr%2Fpturkslow%2Fslow.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Power Türk Taptaze",
+      "playerLabel": "Power Türk Taptaze",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flivetv.powerapp.com.tr%2Fpturktaptaze%2Ftaptaze.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Power TV",
+      "playerLabel": "Power TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flivetv.powerapp.com.tr%2FpowerTV%2Fpowerhd.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "TRT Müzik",
+      "playerLabel": "TRT Müzik",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtmuzik.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "Minika Cocuk",
+      "playerLabel": "Minika Cocuk",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8"
+     },
+     {
+      "label": "Minika Go",
+      "playerLabel": "Minika Go",
+      "action": "video:https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8"
+     },
+     {
+      "label": "TRT Cocuk",
+      "playerLabel": "TRT Cocuk",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtcocuk.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT Diyanet Çocuk",
+      "playerLabel": "TRT Diyanet Çocuk",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtdiyanetcocuk.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "TRT EBA Ortaokul",
+      "playerLabel": "TRT EBA Ortaokul",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-e-okul01.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "Zarok TV",
+      "playerLabel": "Zarok TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fzindikurmanci.zaroktv.com.tr%2Fhls%2Fstream.m3u8"
+     },
+     {
+      "label": "Agro TV",
+      "playerLabel": "Agro TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fagro.fatihdemirsoy.com%3A8181%2Fmemfs%2Fmaster.m3u8"
+     },
+     {
+      "label": "Çiftçi TV",
+      "playerLabel": "Çiftçi TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_ciftcitv%2Fciftcitv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "TRT Belgesel",
+      "playerLabel": "TRT Belgesel",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv-trtbelgesel.medya.trt.com.tr%2Fmaster.m3u8"
+     },
+     {
+      "label": "Diyanet TV",
+      "playerLabel": "Diyanet TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Feustr73.mediatriple.net%2Fvideoonlylive%2Fmtikoimxnztxlive%2Fbroadcast_5e3bf95a47e07.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Dost TV",
+      "playerLabel": "Dost TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fdost.stream.emsal.im%2Ftv%2Flive.m3u8"
+     },
+     {
+      "label": "Lalegul TV",
+      "playerLabel": "Lalegul TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flbl.netmedya.net%2Fhls%2Flalegultv.m3u8"
+     },
+     {
+      "label": "Meltem TV",
+      "playerLabel": "Meltem TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fvhxyrsly.rocketcdn.com%2Fmeltemtv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Sat7 Türk",
+      "playerLabel": "Sat7 Türk",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_sat7turk%2Fsat7turk%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Semerkand TV",
+      "playerLabel": "Semerkand TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fb01c02nl.mediatriple.net%2Fvideoonlylive%2Fmtisvwurbfcyslive%2Fbroadcast_58d915bd40efc.smil%2Fplaylist.m3u8"
+     },
+     {
+      "label": "4U TV",
+      "playerLabel": "4U TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fhls.4utv.live%2Fhls%2Fstream.m3u8"
+     },
+     {
+      "label": "Aksu TV",
+      "playerLabel": "Aksu TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_aksutv%2Faksutv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Altas TV",
+      "playerLabel": "Altas TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Faltastv%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Anadolu Net TV",
+      "playerLabel": "Anadolu Net TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_anadolunet%2Fanadolunet%2Fplaylist.m3u8"
+     },
+     {
+      "label": "ARAS TV",
+      "playerLabel": "ARAS TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=http%3A%2F%2F1.rtmp.org%2Ftv217%2Fyayin.stream%2Fplaylist.m3u8"
+     },
+     {
+      "label": "ATV Alanya",
+      "playerLabel": "ATV Alanya",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fcdn-alanyatv.yayin.com.tr%2Falanyatv%2Falanyatv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Bir TV",
+      "playerLabel": "Bir TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Fbirtv%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "BRTV (TR)",
+      "playerLabel": "BRTV (TR)",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_brtv%2Fbrtv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Bursa AS TV",
+      "playerLabel": "Bursa AS TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_astv%2Fastv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Cay TV (TR)",
+      "playerLabel": "Cay TV (TR)",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Fcaytv%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Deniz Postası TV",
+      "playerLabel": "Deniz Postası TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_denizpostasi%2Fdenizpostasi%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Diyar TV",
+      "playerLabel": "Diyar TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_diyartv%2Fdiyartv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Edessa TV",
+      "playerLabel": "Edessa TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fcanli.edessatv.com%2Fhls%2Fstream.m3u8"
+     },
+     {
+      "label": "Er TV (TR)",
+      "playerLabel": "Er TV (TR)",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_ertv_new%2Fertv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "ES TV",
+      "playerLabel": "ES TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_estv%2Festv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "ETV Kayseri",
+      "playerLabel": "ETV Kayseri",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_etv%2Fetv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "ETV Manisa",
+      "playerLabel": "ETV Manisa",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Fmanisaetv%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Fortuna TV",
+      "playerLabel": "Fortuna TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Fftvturk%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Guneydogu TV",
+      "playerLabel": "Guneydogu TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Fgtv%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Haber61 TV",
+      "playerLabel": "Haber61 TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fcdn-haber61tv.yayin.com.tr%2Fhaber61tv%2Fsmil%3Ahaber61tv.smil%2Findex.m3u8"
+     },
+     {
+      "label": "Hunat TV (TR)",
+      "playerLabel": "Hunat TV (TR)",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_hunattv%2Fhunattv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Icel TV",
+      "playerLabel": "Icel TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Ficeltv%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Kanal 12",
+      "playerLabel": "Kanal 12",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_kanal12%2Fkanal12%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Kanal 15",
+      "playerLabel": "Kanal 15",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_kanal15%2Fkanal15%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Kanal 23",
+      "playerLabel": "Kanal 23",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fcdn-kanal23.yayin.com.tr%2Fkanal23%2Findex.m3u8"
+     },
+     {
+      "label": "Kanal 26",
+      "playerLabel": "Kanal 26",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_kanal26%2Fkanal26%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Kanal 32",
+      "playerLabel": "Kanal 32",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Fkanal32%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "KANAL 58",
+      "playerLabel": "KANAL 58",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_kanal58%2Fkanal58%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Kanal Firat",
+      "playerLabel": "Kanal Firat",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_kanalfirat%2Fkanalfirat%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Kanal V",
+      "playerLabel": "Kanal V",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_kanalv%2Fkanalv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Kay TV (TR)",
+      "playerLabel": "Kay TV (TR)",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_kaytv%2Fkaytv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Kayi TV",
+      "playerLabel": "Kayi TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fmediaserver1.castpin.com%2Fhls%2Fkayitv%2Findex.m3u8"
+     },
+     {
+      "label": "Kent Türk TV",
+      "playerLabel": "Kent Türk TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_kentturktv%2Fkentturktv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Kocaeli TV",
+      "playerLabel": "Kocaeli TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Fkocaelitv%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Konya Olay TV",
+      "playerLabel": "Konya Olay TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_konyaolaytv%2Fkonyaolaytv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Koza TV",
+      "playerLabel": "Koza TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_kozatv%2Fkozatv%2Fchunks.m3u8"
+     },
+     {
+      "label": "Life TV",
+      "playerLabel": "Life TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_lifetv%2Flifetv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Line TV",
+      "playerLabel": "Line TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Flinetv%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "MaviKaradeniz",
+      "playerLabel": "MaviKaradeniz",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_mavikaradeniz%2Fmavikaradeniz%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Mercan TV",
+      "playerLabel": "Mercan TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_mercantv%2Fmercantv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "MTürk TV",
+      "playerLabel": "MTürk TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Fmuglaturk%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "OBB TV",
+      "playerLabel": "OBB TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fapi-tv33.yayin.com.tr%2Fordubeltv%2Fvideo.m3u8"
+     },
+     {
+      "label": "Olay Türk TV Kayseri (TR)",
+      "playerLabel": "Olay Türk TV Kayseri (TR)",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_olayturk%2Folayturk%2Fplaylist.m3u8"
+     },
+     {
+      "label": "On4 TV",
+      "playerLabel": "On4 TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_on4tv%2Fon4tv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Radyo Gunes",
+      "playerLabel": "Radyo Gunes",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fhls.radyogunes.com%2Flive-video%2Fvisual.m3u8"
+     },
+     {
+      "label": "Sercem TV",
+      "playerLabel": "Sercem TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fcanli.sercemtv.com.tr%2Fhls%2F0%2Fstream.m3u8"
+     },
+     {
+      "label": "Sun RTV",
+      "playerLabel": "Sun RTV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_sunrtv%2Fsunrtv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Tempo TV",
+      "playerLabel": "Tempo TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_tempotv%2Ftempotv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Tivi 6",
+      "playerLabel": "Tivi 6",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_tivi6%2Ftivi6%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Ton TV",
+      "playerLabel": "Ton TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_tontv%2Ftontv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Trabzon Buyuksehir Belediyesi TV",
+      "playerLabel": "Trabzon Buyuksehir Belediyesi TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Ftv191.radyotelekom.com.tr%3A3612%2Fstream%2Fplay.m3u8"
+     },
+     {
+      "label": "TV 1",
+      "playerLabel": "TV 1",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Ftv1%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "TV 41",
+      "playerLabel": "TV 41",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_tv41%2Ftv41%2Fplaylist.m3u8"
+     },
+     {
+      "label": "TV 42",
+      "playerLabel": "TV 42",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fcanliyayin.tv42.com.tr%2Fmemfs%2F0c8c4bc7-550a-4239-8e3d-6f4d768391bb.m3u8"
+     },
+     {
+      "label": "TV 52",
+      "playerLabel": "TV 52",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fedge.taksimbilisim.com%2Ftv52%2Fbant1%2Fplaylist.m3u8"
+     },
+     {
+      "label": "TV Den",
+      "playerLabel": "TV Den",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=http%3A%2F%2Fcanli.tvden.com.tr%2Fhls%2Flive.m3u8"
+     },
+     {
+      "label": "Urfa Natik TV",
+      "playerLabel": "Urfa Natik TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_urfanatiktv%2Furfanatiktv%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Van 65 TV",
+      "playerLabel": "Van 65 TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Flive.artidijitalmedya.com%2Fartidijital_van65%2Fvan65%2Fplaylist.m3u8"
+     },
+     {
+      "label": "Vav TV",
+      "playerLabel": "Vav TV",
+      "action": "video:plugin:http://msx.benzac.de/plugins/hls.html?url=https%3A%2F%2Fplaylist.fasttvcdn.com%2Fpl%2Frfrk9821hdy9dayo8wfyha%2Fkltr-sanat-tv%2Fplaylist.m3u8"
      }
     ]
    }
